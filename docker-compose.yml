@@ -1,0 +1,25 @@
+# ============================================
+# 情侣 QQ Bot - Docker Compose
+#
+# 前置条件: LLOneBot 已在宿主机运行
+#
+# 使用方式:
+#   1. cp .env.example .env 并编辑配置
+#   2. docker compose up -d
+# ============================================
+
+services:
+  couple-bot:
+    build: .
+    container_name: couple-qq-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    network_mode: "host"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
